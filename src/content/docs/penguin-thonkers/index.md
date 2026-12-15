@@ -13,9 +13,17 @@ sidebar:
 ## F.A.Q
 
 * **Who are Penguins?**
-  Group of Linux and FOSS enthusiasts who gather at [The Penguins Club](https://t.me/penguinsclubnetwork).
+  - Group of Linux and FOSS enthusiasts who gather at [The Penguins Club](https://t.me/penguinsclubnetwork).
 * **Who are Thonkers?**
-  Group of people who own Thonkpads.
+  - Group of people who own Thonkpads.
+* **How to add yourself?**
+  - Fork the repo and crate a PR in the [Member Devices](#member-devices) section, following the template:
+  ```md
+  ### Full Name ([@telegram-username](https://t.me/telegram-username))
+  * **Device:** Model (CPU, RAM, GPU)
+  * **Buy date:** When was this device brought in YYYY-MM-DD ie. 2026-12-15
+  * **Notes:** Interesting stuff about the device like mods. Keep this short.
+  ```
 
 ---
 
