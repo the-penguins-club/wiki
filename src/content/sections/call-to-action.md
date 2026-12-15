@@ -1,14 +1,14 @@
 ---
 title: |
-  Ready to explore <span class='light-text'>Dockit experience? </span>
-description: Discover tips, resources, and guidance to maximize experience with our documentation.
-enable: false
+  Know something useful? <span class='light-text'>Write it down for the next penguin.</span>
+description: This wiki is written by club members. Fix a typo, improve a guide, or add a page on something you've figured out.
+enable: true
 fill_button:
-  enable: false
-  label: Get Started
-  link: /getting-started/introduction/overview/
+  enable: true
+  label: Start contributing
+  link: /community/contributing/
 outline_button:
-  enable: false
-  label: View Docs
-  link: /getting-started/introduction/overview/
+  enable: true
+  label: New to Linux?
+  link: /getting-started/
 ---

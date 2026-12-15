@@ -1,0 +1,151 @@
+---
+title: Contributing to the Wiki
+description: Three ways to improve The Penguins Club wiki, from a one-click typo fix to writing a whole new guide.
+sidebar:
+  order: 2
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+This wiki is written by club members. If you've learned something, fixed something or got stuck on something, you can make it easier for the next penguin. You don't need to be an expert. Clear, tested notes from a beginner are often more useful than an expert's shorthand.
+
+All pages live as Markdown files in the [the-penguins-club/wiki](https://github.com/the-penguins-club/wiki) repository. Every change goes through a pull request (PR) so another member can review it before it goes live.
+
+## Option 1: Edit in your browser (easiest)
+
+Best for typos, broken links, outdated commands or adding a paragraph.
+
+<Steps>
+
+1. Scroll to the bottom of the page you want to change and click **Edit page**. You'll need a free GitHub account.
+
+2. GitHub asks you to **fork** the repository (make your own copy). Accept.
+
+3. Make your change in the editor. Use the **Preview** tab to check formatting.
+
+4. Click **Commit changes…**, write a short description like "Fix apt command in Package Managers", and choose **Propose changes**.
+
+5. Click **Create pull request**. Fill in the template and submit. A maintainer will review it, maybe suggest tweaks, and merge it.
+
+</Steps>
+
+## Option 2: Suggest or request a page
+
+Not ready to write? [Open an issue](https://github.com/the-penguins-club/wiki/issues/new/choose) to:
+
+- **Report a problem**: something wrong, outdated or confusing.
+- **Request a page**: a topic you'd like covered. Someone else may pick it up, or you can claim it yourself.
+
+## Option 3: Work locally (for bigger changes)
+
+Best for new pages, several pages at once, or anything with images. You'll need [Git](/dev-tools/git-basics/), [Node.js](https://nodejs.org/) 22 or newer, and pnpm.
+
+<Steps>
+
+1. Fork [the repository](https://github.com/the-penguins-club/wiki) on GitHub, then clone your fork:
+
+   ```bash
+   git clone git@github.com:YOUR-USERNAME/wiki.git
+   cd wiki
+   ```
+
+2. Install dependencies and start the dev server:
+
+   ```bash
+   corepack enable
+   pnpm install
+   pnpm dev
+   ```
+
+   Open http://localhost:4321. The page reloads as you edit.
+
+3. Create a branch for your change:
+
+   ```bash
+   git switch -c add-ssh-tunnels-guide
+   ```
+
+4. Add or edit files under `src/content/docs/` (see [where pages live](#where-pages-live) below).
+
+5. Make sure the site still builds:
+
+   ```bash
+   pnpm build
+   ```
+
+6. Commit, push and open a pull request:
+
+   ```bash
+   git add .
+   git commit -m "Add guide to SSH tunnels"
+   git push -u origin add-ssh-tunnels-guide
+   ```
+
+   GitHub will show a **Compare & pull request** button.
+
+</Steps>
+
+New to this workflow? [Contributing to Open Source](/foss/contributing-to-open-source/) and [Git Basics](/dev-tools/git-basics/) walk through it step by step.
+
+## Where pages live
+
+Each sidebar section is a folder in `src/content/docs/`. The file name becomes the URL.
+
+| Section | Folder | Example URL |
+| --- | --- | --- |
+| Getting Started | `getting-started/` | `/getting-started/choosing-a-distro/` |
+| Linux | `linux/` | `/linux/package-managers/` |
+| Security | `security/` | `/security/ssh/` |
+| Privacy | `privacy/` | `/privacy/browser-privacy/` |
+| FOSS | `foss/` | `/foss/licenses/` |
+| Self-hosting | `self-hosting/` | `/self-hosting/docker-basics/` |
+| Dev Tools | `dev-tools/` | `/dev-tools/git-basics/` |
+| Community | `community/` | `/community/contributing/` |
+
+The sidebar builds itself from these folders, so a new file appears automatically. Use `sidebar.order` in the frontmatter to control its position. A brand-new **section** also needs an entry in `src/config/sidebar.json`. Ask in your PR if you're unsure.
+
+Images go in `src/assets/` and are referenced with a relative path, e.g. `![Alt text](../../../assets/my-screenshot.png)`.
+
+## New page template
+
+Copy this into a new file, e.g. `src/content/docs/linux/my-topic.md`:
+
+````md title="src/content/docs/linux/my-topic.md"
+---
+title: My Topic
+description: One sentence describing what the reader will learn.
+sidebar:
+  order: 10
+---
+
+One or two sentences: what this page covers and who it's for.
+
+## First Section
+
+Explain the idea, then show it.
+
+```bash
+some-command --with-flags
+```
+
+:::caution
+Warn readers before anything that can lose data or lock them out.
+:::
+
+## See Also
+
+- [A related page](/linux/command-line-basics/)
+````
+
+Then read the [Style Guide](/community/style-guide/) for conventions on tone, commands and formatting.
+
+## What makes a good contribution
+
+- **Tested.** You ran the commands yourself on a real or virtual machine, and you say which distro and version.
+- **Your own words.** Don't copy-paste from other sites. Link to them instead. Copying text without permission can violate copyright.
+- **Focused.** One topic per page, one purpose per pull request.
+- **Kind.** Write for someone who's slightly less experienced than you were when you started.
+
+## Reviewing
+
+Reviews are welcome from anyone, not only maintainers. If you see an open pull request on a topic you know, try the commands, leave a comment, or suggest an improvement. Be specific and friendly: "This flag was removed in version X, use Y instead" helps more than "this is wrong".

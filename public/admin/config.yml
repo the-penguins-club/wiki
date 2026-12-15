@@ -1,0 +1,168 @@
+# Decap CMS configuration for The Penguins Club wiki.
+# Served at /admin/config.yml and loaded by src/pages/admin.html (https://wiki.thepenguins.club/admin/).
+#
+# NOTE: The GitHub backend needs an OAuth provider to log in. GitHub Pages
+# can't provide one, so set `base_url` below to an OAuth proxy you host, e.g.
+# https://decapcms.org/docs/external-oauth-clients/ . Until then the admin
+# page loads but login won't work. Use the "Edit page" links instead.
+
+backend:
+  name: github
+  repo: the-penguins-club/wiki
+  branch: main
+  # base_url: https://YOUR-OAUTH-PROXY.example.com
+
+# Changes are saved as pull requests for review instead of committing to main.
+publish_mode: editorial_workflow
+
+media_folder: src/assets
+public_folder: ../../../assets
+
+site_url: https://wiki.thepenguins.club
+display_url: https://wiki.thepenguins.club
+
+collections:
+  - name: "getting-started"
+    label: "Getting Started"
+    folder: "src/content/docs/getting-started"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "getting-started/{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "One sentence shown in search results." }
+      - label: "Sidebar"
+        name: "sidebar"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Order", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "linux"
+    label: "Linux"
+    folder: "src/content/docs/linux"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "linux/{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "One sentence shown in search results." }
+      - label: "Sidebar"
+        name: "sidebar"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Order", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "security"
+    label: "Security"
+    folder: "src/content/docs/security"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "security/{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "One sentence shown in search results." }
+      - label: "Sidebar"
+        name: "sidebar"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Order", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "privacy"
+    label: "Privacy"
+    folder: "src/content/docs/privacy"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "privacy/{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "One sentence shown in search results." }
+      - label: "Sidebar"
+        name: "sidebar"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Order", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "foss"
+    label: "FOSS"
+    folder: "src/content/docs/foss"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "foss/{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "One sentence shown in search results." }
+      - label: "Sidebar"
+        name: "sidebar"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Order", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "self-hosting"
+    label: "Self-hosting"
+    folder: "src/content/docs/self-hosting"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "self-hosting/{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "One sentence shown in search results." }
+      - label: "Sidebar"
+        name: "sidebar"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Order", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "dev-tools"
+    label: "Dev Tools"
+    folder: "src/content/docs/dev-tools"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "dev-tools/{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "One sentence shown in search results." }
+      - label: "Sidebar"
+        name: "sidebar"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Order", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "community"
+    label: "Community"
+    folder: "src/content/docs/community"
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "community/{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", hint: "One sentence shown in search results." }
+      - label: "Sidebar"
+        name: "sidebar"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Order", name: "order", widget: "number", value_type: "int", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
