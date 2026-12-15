@@ -1,0 +1,37 @@
+name: Request a new page
+description: Suggest a topic the wiki should cover.
+labels: ["page-request"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: e.g. Setting up WireGuard
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - Getting Started
+        - Linux
+        - Security
+        - Privacy
+        - FOSS
+        - Self-hosting
+        - Dev Tools
+        - Community
+        - Not sure
+  - type: textarea
+    id: why
+    attributes:
+      label: What should the page help someone do?
+    validations:
+      required: true
+  - type: checkboxes
+    id: volunteer
+    attributes:
+      label: Want to write it?
+      options:
+        - label: I'd like to write this page myself

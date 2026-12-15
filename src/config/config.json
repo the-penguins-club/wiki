@@ -13,17 +13,15 @@
   },
   "params": {
     "footer_contact": {
-      "enable": true,
+      "enable": false,
       "action": "#"
     },
-    "copyright": "Designed and Developed by <a class=\"text-primary hover:underline no-underline\" href=\"https://themefisher.com\" target=\"_blank\" rel=\"noopener\" aria-label=\"Themefisher\">Themefisher</a> Copyright &copy; 2025."
+    "copyright": "&copy; The Penguins Club. Built with <a class=\"text-primary hover:underline no-underline\" href=\"https://starlight.astro.build\" target=\"_blank\" rel=\"noopener\">Starlight</a> and the DocKit theme by <a class=\"text-primary hover:underline no-underline\" href=\"https://themefisher.com\" target=\"_blank\" rel=\"noopener\">Themefisher</a>."
   },
   "navigation_button": {
-    "enable": false,
+    "enable": true,
     "label": "Get Started",
-    "translations": {
-      "fr": "Erste Schritte"
-    },
-    "link": "/linux/github/"
+    "translations": {},
+    "link": "/getting-started/"
   }
 }

@@ -1,0 +1,27 @@
+name: Report a problem on a page
+description: Something is wrong, outdated, broken or confusing.
+labels: ["content-fix"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://wiki.thepenguins.club/linux/package-managers/
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+      description: Quote the text or command, and explain what happened or what's incorrect.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix (optional)
+  - type: input
+    id: system
+    attributes:
+      label: Your system (if relevant)
+      placeholder: e.g. Fedora 43, GNOME

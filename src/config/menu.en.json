@@ -5,87 +5,55 @@
       "url": "/"
     },
     {
-      "name": "Documentation",
-      "url": "/linux/"
+      "name": "Get Started",
+      "url": "/getting-started/"
     },
     {
-      "name": "Reference",
+      "name": "Topics",
       "url": "",
       "hasChildren": true,
       "children": [
-        {
-          "name": "Linux",
-          "url": "/linux/linux-introduction/"
-        },
-        {
-          "name": "Privacy",
-          "url": "/privacy/intro-privacy"
-        }
+        { "name": "Linux", "url": "/linux/" },
+        { "name": "Security", "url": "/security/" },
+        { "name": "Privacy", "url": "/privacy/" },
+        { "name": "FOSS", "url": "/foss/" },
+        { "name": "Self-hosting", "url": "/self-hosting/" },
+        { "name": "Dev Tools", "url": "/dev-tools/" }
       ]
+    },
+    {
+      "name": "Contribute",
+      "url": "/community/contributing/"
     }
   ],
   "footer": {
     "community": {
       "title": "Join Our Community",
       "links": [
-				{
-					"name": "Telegram",
-					"url": "https://t.me/The_PenguinsClub"
-				},
-        {
-          "name": "GitHub",
-          "url": "https://github.com/The-Penguins-Club"
-        },
-        {
-          "name": "Discord Community",
-          "url": "/"
-        },
-        {
-          "name": "Twitter Updates",
-          "url": "https://x.com/OrgPenguins"
-        }
+        { "name": "Telegram", "url": "https://t.me/The_PenguinsClub" },
+        { "name": "GitHub", "url": "https://github.com/The-Penguins-Club" },
+        { "name": "X (Twitter)", "url": "https://x.com/OrgPenguins" }
       ]
     },
     "help_links": {
       "title": "Helpful Links",
       "links": [
-        {
-          "name": "Getting Started",
-          "url": "/"
-        },
-        {
-          "name": "Privacy Policy",
-          "url": "/privacy-policy"
-        },
-        {
-          "name": "Terms and Conditions",
-          "url": "/terms-conditions"
-        },
-        {
-          "name": "About Us",
-          "url": "/about"
-        }
+        { "name": "Getting Started", "url": "/getting-started/" },
+        { "name": "Contribute to the Wiki", "url": "/community/contributing/" },
+        { "name": "About Us", "url": "/about/" },
+        { "name": "Privacy Policy", "url": "/privacy-policy/" },
+        { "name": "Terms of Use", "url": "/terms-conditions/" }
       ]
     },
     "company": {
-      "title": "Resources",
+      "title": "Topics",
       "links": [
-        {
-          "name": "Linux",
-          "url": "/linux/"
-        },
-        {
-          "name": "Security",
-          "url": "/security/"
-        },
-        {
-          "name": "Privacy",
-          "url": "/privacy/"
-        },
-        {
-          "name": "FOSS",
-          "url": "/foss/"
-        }
+        { "name": "Linux", "url": "/linux/" },
+        { "name": "Security", "url": "/security/" },
+        { "name": "Privacy", "url": "/privacy/" },
+        { "name": "FOSS", "url": "/foss/" },
+        { "name": "Self-hosting", "url": "/self-hosting/" },
+        { "name": "Dev Tools", "url": "/dev-tools/" }
       ]
     }
   }

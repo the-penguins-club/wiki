@@ -1,25 +1,19 @@
 {
   "main": [
     {
-      "icon": "facebook",
-      "label": "Facebook",
-      "href": "https://www.facebook.com/tpc"
-    },
-    {
-      "icon": "slack",
-      "label": "Slack",
-      "href": "https://slack.com/tpc"
-    },
-    {
       "icon": "github",
       "label": "GitHub",
-      "href": "https://www.github.com/The-Penguins-Club"
+      "href": "https://github.com/The-Penguins-Club"
     },
-
     {
-      "icon": "linkedin",
-      "label": "LinkedIn",
-      "href": "https://www.linkedin.com/tpc"
+      "icon": "telegram",
+      "label": "Telegram",
+      "href": "https://t.me/The_PenguinsClub"
+    },
+    {
+      "icon": "x.com",
+      "label": "X",
+      "href": "https://x.com/OrgPenguins"
     }
   ]
 }

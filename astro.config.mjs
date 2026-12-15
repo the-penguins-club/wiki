@@ -19,7 +19,7 @@ export const locales = locals
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https:ignoreit.me',
+	site: "https://wiki.thepenguins.club",
   image: {
     service: { entrypoint: "astro/assets/services/noop" },
   },
@@ -29,11 +29,15 @@ export default defineConfig({
       logo: {
         light: logo,
         dark: logo_darkmode,
-        alt: "DocKit Logo",
+        alt: "The Penguins Club logo",
       },
       // @ts-ignore
       social: social.main || [],
       locales,
+      editLink: {
+        baseUrl: "https://github.com/the-penguins-club/wiki/edit/main/",
+      },
+      lastUpdated: true,
       sidebar: sidebar.main || [],
       customCss: ["./src/styles/global.css"],
       components: {

@@ -1,7 +1,7 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
 
-const { icon, title, iconColor, size = "large" } = Astro.props;
+const { icon, title, iconColor, size = "large", href } = Astro.props;
 ---
 
 <article
@@ -18,7 +18,13 @@ const { icon, title, iconColor, size = "large" } = Astro.props;
     )
   }
   <p class="title mt-11 mb-4">
-    <span set:html={title} />
+    {
+      href ? (
+        <a href={href} class="card-link" set:html={title} />
+      ) : (
+        <span set:html={title} />
+      )
+    }
   </p>
   <div class="body"><slot /></div>
   {
@@ -88,6 +94,26 @@ const { icon, title, iconColor, size = "large" } = Astro.props;
       line-height: var(--sl-line-height-headings);
       gap: 1rem;
       align-items: center;
+    }
+
+    /* Make the whole card clickable when an href is given */
+    .card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      z-index: 1;
+    }
+    .card-link:focus-visible {
+      outline: none;
+    }
+    .card:has(.card-link:focus-visible) {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
     }
 
     .card .body {

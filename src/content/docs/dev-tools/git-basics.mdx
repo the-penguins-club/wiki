@@ -1,0 +1,227 @@
+---
+title: Git Basics
+description: Learn Git from scratch - configure it, commit changes, use branches, push to a remote, open a pull request and undo mistakes safely.
+sidebar:
+  order: 2
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+[Git](https://git-scm.com/) is a **version control system**: it keeps a history of every change to a set of files. You can see who changed what and why, go back to an older version, and work on several ideas at once without them getting in each other's way. This page covers the commands you will use every day, plus how to contribute to a project on GitHub.
+
+## Key ideas
+
+- A **repository** ("repo") is a project folder that Git tracks. The history lives in a hidden `.git` folder inside it.
+- A **commit** is a saved snapshot of your files, with a message describing the change.
+- The **staging area** is where you collect the changes that will go into the next commit. This lets you commit some changes and not others.
+- A **branch** is a separate line of work. The main branch is usually called `main`.
+- A **remote** is a copy of the repository somewhere else, such as on GitHub, GitLab or Codeberg.
+
+## Install and configure
+
+<Tabs>
+  <TabItem label="Debian/Ubuntu">
+    ```bash
+    sudo apt install git
+    ```
+  </TabItem>
+  <TabItem label="Fedora">
+    ```bash
+    sudo dnf install git
+    ```
+  </TabItem>
+  <TabItem label="Arch">
+    ```bash
+    sudo pacman -S git
+    ```
+  </TabItem>
+</Tabs>
+
+Tell Git who you are. This name and email are attached to every commit you make, and are public if you push to a public repository:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git config --global init.defaultBranch main
+git config --global core.editor nano
+```
+
+:::tip[Keep your email private]
+GitHub and Codeberg offer a "noreply" email address in their settings. Use it for `user.email` if you do not want your real address in public commit history.
+:::
+
+Check your settings with `git config --global --list`.
+
+## Start a repository
+
+Create a new repository in an existing folder:
+
+```bash
+mkdir my-project
+cd my-project
+git init
+```
+
+Or copy (clone) an existing one:
+
+```bash
+git clone https://github.com/someone/project.git
+cd project
+```
+
+## The everyday cycle: status, add, commit
+
+```bash
+git status                 # what has changed?
+git diff                   # show changes not yet staged
+git add notes.md           # stage one file
+git add .                  # stage everything in this folder
+git diff --staged          # show what will be committed
+git commit -m "Add notes on SSH setup"
+git log --oneline          # short history
+```
+
+Run `git status` often. It tells you what state everything is in and usually suggests the next command.
+
+Good commit messages are short (about 50 characters), written as a command ("Fix typo in README", not "fixed stuff"), and explain **why** if it is not obvious. Commit small, related changes together.
+
+## Branches
+
+Branches let you try something without touching `main`:
+
+```bash
+git switch -c new-feature   # create a branch and switch to it
+# ...edit files, add, commit...
+git switch main             # go back to main
+git merge new-feature       # bring the branch's commits into main
+git branch -d new-feature   # delete the branch once merged
+git branch                  # list branches
+```
+
+`git switch` is the modern command for changing branches. Older guides use `git checkout`, which still works.
+
+If Git reports a **merge conflict**, both branches changed the same lines. Open the files it lists, look for the `<<<<<<<`, `=======` and `>>>>>>>` markers, edit the text to what it should be, remove the markers, then `git add` the files and `git commit`.
+
+## Remotes: push and pull
+
+```bash
+git remote -v                                        # list remotes
+git remote add origin git@github.com:you/project.git # add a remote named "origin"
+git push -u origin main                              # upload; -u remembers the remote for next time
+git push                                             # later pushes
+git pull                                             # download and merge new commits
+```
+
+The `git@github.com:...` address uses SSH. See [SSH Keys for Git](/dev-tools/ssh-keys-for-git/) to set that up. You can also use the `https://` address, but GitHub does not accept your account password for Git over HTTPS; you would need a personal access token.
+
+## Contributing to a GitHub project: fork to pull request
+
+You cannot push directly to other people's repositories. Instead, you make your own copy (a **fork**), push to that, and ask the project to pull your changes in with a **pull request** (PR).
+
+<Steps>
+
+1. **Fork the project.** On the project's GitHub page, click **Fork**. You now have `github.com/you/project`.
+
+2. **Clone your fork** and add the original project as a second remote, usually called `upstream`:
+
+   ```bash
+   git clone git@github.com:you/project.git
+   cd project
+   git remote add upstream https://github.com/original-owner/project.git
+   ```
+
+3. **Create a branch** for your change. Never work directly on `main`:
+
+   ```bash
+   git switch -c fix-install-docs
+   ```
+
+4. **Make your change, then commit it.** Follow the project's `CONTRIBUTING.md` and run its tests if it has any.
+
+   ```bash
+   git add docs/install.md
+   git commit -m "Fix wrong package name in install docs"
+   ```
+
+5. **Push the branch to your fork:**
+
+   ```bash
+   git push -u origin fix-install-docs
+   ```
+
+6. **Open the pull request.** Go to your fork or the original project on GitHub. It usually shows a **Compare & pull request** button. Describe what you changed, why, and how you tested it, then submit.
+
+7. **Respond to review.** If maintainers ask for changes, edit, commit and `git push` again on the same branch. The pull request updates automatically.
+
+8. **Keep your fork up to date** before starting your next change:
+
+   ```bash
+   git switch main
+   git fetch upstream
+   git merge upstream/main
+   git push
+   ```
+
+</Steps>
+
+For tips on choosing a project and handling review, see [Contributing to Open Source](/foss/contributing-to-open-source/).
+
+## Ignoring files with .gitignore
+
+Some files should never be committed: build output, editor junk, and especially **secrets** like passwords and API keys. List them in a `.gitignore` file at the root of the repository:
+
+```text title=".gitignore"
+# Build output
+dist/
+build/
+
+# Dependencies
+node_modules/
+.venv/
+
+# Editor and OS files
+.vscode/
+*.swp
+.DS_Store
+
+# Secrets - never commit these
+.env
+*.pem
+```
+
+`.gitignore` only affects files Git is not tracking yet. If you already committed a file, stop tracking it with `git rm --cached filename` and commit.
+
+:::danger[Leaked a secret?]
+If you push a password or key to a public repository, assume it is compromised, even if you delete it a minute later. Bots scan public repositories constantly. **Revoke and replace the secret first**, then clean up the history.
+:::
+
+## Undoing things safely
+
+| I want to... | Command | Safe? |
+| --- | --- | --- |
+| Unstage a file (keep the changes) | `git restore --staged file` | Yes |
+| Throw away uncommitted changes to a file | `git restore file` | Destroys those changes |
+| Fix the message or contents of my last commit, not yet pushed | `git commit --amend` | Yes, if not pushed |
+| Undo a commit that is already pushed | `git revert <commit>` | Yes |
+| Undo my last commit but keep its changes | `git reset --soft HEAD~1` | Yes, if not pushed |
+| Make everything match the last commit | `git reset --hard` | Destroys uncommitted work |
+
+**`git revert` vs `git reset`:** `revert` makes a **new** commit that does the opposite of an old one. History is kept, so it is safe on branches other people use. `reset` moves the branch back and **rewrites history**. Use it only on commits you have not pushed yet.
+
+:::caution[Destructive commands]
+`git restore file`, `git reset --hard` and `git clean -fd` delete work that was never committed. Git cannot get it back. Run `git status` and `git diff` first, and if in doubt, commit or `git stash` your changes before experimenting.
+
+Do not rewrite history (`reset`, `--amend`, rebase) on branches other people have pulled. If you must update your own pushed PR branch after rewriting it, use `git push --force-with-lease`, never on `main`.
+:::
+
+Made a mess? `git reflog` lists every place your branch has pointed recently, including commits you "lost" with a reset. You can usually get back with `git switch -c rescue <hash-from-reflog>`.
+
+## Learn more
+
+- [Pro Git](https://git-scm.com/book/en/v2): the free official book
+- `git help <command>`, for example `git help commit`
+
+## See also
+
+- [SSH Keys for Git](/dev-tools/ssh-keys-for-git/)
+- [Contributing to Open Source](/foss/contributing-to-open-source/)
