@@ -2,7 +2,7 @@
 title: "Penguin Thonkers"
 description: "Penguins who are also thonkers 🐧💻"
 sidebar:
-  order: 1
+  order: 2
   label: "Penguin Thonkers"
 ---
 
