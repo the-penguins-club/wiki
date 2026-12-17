@@ -1,35 +1,43 @@
 ---
-title: TPC
-description: The Penguins Club
+title: The Penguins Club Wiki
+description: Practical, community-written guides on Linux, security, privacy, FOSS, self-hosting and developer tools from The Penguins Club.
 template: splash
 hero:
   title: |
-    The Penguins Club 
-  tagline: Privacy, security, and FOSS resources — practical Linux guides from The Penguins Club
+    The Penguins Club Wiki
+  tagline: Practical Linux, security, privacy and FOSS guides, written by penguins for penguins.
 ---
 
 import Section from "~/components/Section.astro";
 import Card from "~/components/user-components/NewCard.astro";
 import Grid from "~/components/user-components/Grid.astro";
 
-<Section title="Mission And Vission 
-<span class='light-text'>Of The Penguins Club</span>" description="Explore the tools and design choices that make documentation efficient.">
+<Section title="Start <span class='light-text'>where you are</span>" description="New to Linux or already running your own server, there's a path for you. Pick a topic to dive in.">
 
 <Grid columns={4}>
-  <Card title="Linux" icon="substack" iconColor="#FF8585">
-		Lightweight, modular systems and tools for control, performance, and customization.
+  <Card title="Getting Started" icon="rocket" iconColor="#FF8585" href="/getting-started/">
+    Brand new? Try Linux safely, choose a distro, install it and set it up.
   </Card>
-  <Card title="Security" icon="seti:vite" iconColor="#7BE1A4">
-	Practical guides, hardening steps, and tooling to protect systems and networks.	
+  <Card title="Linux" icon="linux" iconColor="#FFD97B" href="/linux/">
+    The command line, the filesystem, permissions, packages and services.
   </Card>
-
-<Card title="Privacy" icon="seti:code-search" iconColor="#FFD97B">
-Techniques and tools to minimize data exposure and preserve user anonymity.
-</Card>
-<Card title="FOSS" icon="seti:config" iconColor="#979BFF">
-Community-driven software, transparent development, and ways to contribute.
-</Card>
-
+  <Card title="Security" icon="approve-check-circle" iconColor="#7BE1A4" href="/security/">
+    Threat modeling, passwords and 2FA, hardening, SSH, backups and GPG.
+  </Card>
+  <Card title="Privacy" icon="magnifier" iconColor="#979BFF" href="/privacy/">
+    Browsers, messaging, DNS and VPNs, email, and shrinking your footprint.
+  </Card>
+  <Card title="FOSS" icon="heart" iconColor="#FF8585" href="/foss/">
+    What free software means, licenses, alternatives, and making your first contribution.
+  </Card>
+  <Card title="Self-hosting" icon="laptop" iconColor="#FFD97B" href="/self-hosting/">
+    Run your own services with Docker, a reverse proxy and sensible backups.
+  </Card>
+  <Card title="Dev Tools" icon="setting" iconColor="#7BE1A4" href="/dev-tools/">
+    Git, SSH keys, text editors and shell scripting.
+  </Card>
+  <Card title="Community" icon="comment" iconColor="#979BFF" href="/community/">
+    Join the club, ask questions, and help write this wiki.
+  </Card>
 </Grid>
 </Section>
-

@@ -1,0 +1,207 @@
+---
+title: Hardening Linux
+description: Practical first steps to make a Linux desktop or server harder to attack, from automatic updates and firewalls to disk encryption and sudo habits.
+sidebar:
+  order: 4
+---
+
+import { Tabs, TabItem, Steps } from '@astrojs/starlight/components';
+
+"Hardening" means reducing the ways a system can be attacked. Linux is already fairly secure by default, but a few steps make a big difference, especially on laptops that travel and on servers exposed to the internet. This page covers the basics that apply to almost everyone. For remote servers, also read [SSH Security](/security/ssh/).
+
+## 1. Keep the system updated
+
+Most real-world attacks use known bugs that already have fixes. Updating promptly is the single most effective thing you can do.
+
+<Tabs syncKey="distro">
+<TabItem label="Debian/Ubuntu">
+
+Update manually:
+
+```bash
+sudo apt update && sudo apt upgrade
+```
+
+Install security updates automatically with `unattended-upgrades` (already installed on Ubuntu):
+
+```bash
+sudo apt install unattended-upgrades
+sudo dpkg-reconfigure --priority=low unattended-upgrades
+```
+
+Answer "Yes" when asked to download and install stable updates automatically. By default it installs security updates only.
+
+</TabItem>
+<TabItem label="Fedora">
+
+Update manually:
+
+```bash
+sudo dnf upgrade --refresh
+```
+
+For automatic updates, install `dnf-automatic`:
+
+```bash
+sudo dnf install dnf-automatic
+```
+
+Then set `apply_updates = yes` in its configuration and enable its systemd timer. The exact config file location and timer name changed when Fedora 41 switched to DNF5, so follow the [Fedora documentation](https://docs.fedoraproject.org/) for your release. On Fedora Workstation, GNOME Software can also download updates in the background and install them at reboot.
+
+</TabItem>
+<TabItem label="Arch">
+
+Update manually:
+
+```bash
+sudo pacman -Syu
+```
+
+Automatic updates are not recommended on Arch, because some updates need manual steps. Update often, and check the [Arch Linux news](https://archlinux.org/news/) before big upgrades.
+
+</TabItem>
+</Tabs>
+
+Remember to update Flatpaks too (`flatpak update`), and reboot after kernel updates.
+
+## 2. Turn on a firewall
+
+A firewall decides which network connections are allowed. For a typical desktop, the right policy is: block unexpected incoming connections, allow outgoing ones.
+
+:::danger[Working over SSH? Allow SSH first]
+If you configure a firewall on a remote machine, allow SSH **before** you enable the firewall or change the default policy. Otherwise you can lock yourself out and need physical or console access to recover.
+:::
+
+<Tabs syncKey="distro">
+<TabItem label="Debian/Ubuntu (ufw)">
+
+`ufw` ("uncomplicated firewall") is a simple front end. It is installed on Ubuntu but not enabled by default.
+
+```bash
+sudo apt install ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow ssh      # only if you need to reach this machine over SSH
+sudo ufw enable
+sudo ufw status verbose
+```
+
+Arch users can also install `ufw` with pacman; enable its service with `sudo systemctl enable --now ufw` before running `sudo ufw enable`.
+
+</TabItem>
+<TabItem label="Fedora (firewalld)">
+
+Fedora ships `firewalld`, enabled by default. It groups rules into **zones**.
+
+```bash
+sudo firewall-cmd --state
+sudo firewall-cmd --get-active-zones
+sudo firewall-cmd --list-all
+```
+
+To allow a service permanently and apply the change:
+
+```bash
+sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --reload
+```
+
+Note that Fedora Workstation's default zone allows incoming connections on high ports (1025 and above) for convenience. On untrusted networks, you can switch that connection to a stricter zone such as `public`.
+
+</TabItem>
+</Tabs>
+
+## 3. Run only the services you need
+
+Every running network service is a possible way in. List what is running:
+
+```bash
+systemctl list-units --type=service --state=running
+```
+
+If you find something you don't use (for example a printing or file-sharing service on a server), stop and disable it:
+
+```bash
+sudo systemctl disable --now <service-name>
+```
+
+Uninstalling software you no longer need is even better.
+
+### Check listening ports
+
+To see which programs are waiting for network connections:
+
+```bash
+sudo ss -tulpn
+```
+
+The flags mean: `t` TCP, `u` UDP, `l` listening sockets only, `p` show the process, `n` show numbers instead of names. In the output, look at the local address:
+
+- `127.0.0.1` or `[::1]` means only this computer can connect. That's usually fine.
+- `0.0.0.0`, `[::]` or `*` means any network interface, so other machines may be able to connect (unless your firewall blocks them).
+
+If something is listening that you don't recognise, look it up before you remove it.
+
+## 4. Encrypt your disk
+
+Full-disk encryption (FDE) protects your data if your laptop or drive is lost or stolen. On Linux this is usually done with **LUKS** (Linux Unified Key Setup). Without your passphrase, the data is unreadable.
+
+The easiest time to set it up is **during installation**: the Ubuntu, Debian and Fedora installers all offer an encryption option in the disk/partitioning step. Choose a strong passphrase (see [Passwords and 2FA](/security/passwords-and-2fa/)).
+
+To check whether a disk is already encrypted:
+
+```bash
+lsblk -f
+```
+
+Encrypted partitions show `crypto_LUKS` in the `FSTYPE` column.
+
+:::caution
+Adding encryption to an existing installation usually means reinstalling. Back up everything first. If you forget your LUKS passphrase, there is no way to recover the data.
+:::
+
+Encryption only protects data while the computer is **off** (or the disk is locked). Once it's unlocked and running, use a screen lock too.
+
+## 5. Secure Boot
+
+Secure Boot is a UEFI firmware feature that only allows signed bootloaders and kernels to run, which helps block boot-level malware. Ubuntu, Debian and Fedora boot with Secure Boot enabled out of the box. Arch needs manual setup (see the [ArchWiki](https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface/Secure_Boot)).
+
+Check its status:
+
+```bash
+mokutil --sb-state
+```
+
+Some third-party kernel modules (for example proprietary graphics drivers or VirtualBox) must be signed before they load with Secure Boot on. Your distro will usually walk you through enrolling a key (a "MOK") the first time.
+
+## 6. Use sudo carefully
+
+- Log in as a normal user and use `sudo` for individual admin commands. Don't work as root all day.
+- Only trusted accounts should be in the admin group: `sudo` on Debian/Ubuntu, `wheel` on Fedora and Arch. Check with `groups`.
+- See what you're allowed to run with `sudo -l`.
+- Always edit sudo rules with `sudo visudo`, which checks syntax before saving. A broken sudoers file can lock you out of admin access.
+- Avoid `NOPASSWD` rules unless you have a specific reason.
+- Be wary of instructions that pipe a download straight into a root shell (`curl ... | sudo bash`). Read scripts before you run them.
+
+## 7. Leave the security modules on
+
+Ubuntu and Debian use **AppArmor**, and Fedora uses **SELinux**. They limit what programs can do even if compromised. Guides sometimes say "disable SELinux" to fix a problem; it's better to find the actual cause. Check their status with `sudo aa-status` (AppArmor) or `getenforce` (SELinux).
+
+## Checklist
+
+<Steps>
+
+1. Updates installed, and automatic security updates turned on.
+2. Firewall enabled, denying unexpected incoming connections.
+3. Unused services disabled; `sudo ss -tulpn` shows nothing surprising.
+4. Full-disk encryption on laptops, with a strong passphrase.
+5. Secure Boot on where your distro supports it.
+6. Daily work as a normal user, with `sudo` only when needed.
+
+</Steps>
+
+## See also
+
+- [SSH Security](/security/ssh/)
+- [Backups](/security/backups/)
+- [Threat Modeling](/security/threat-modeling/)

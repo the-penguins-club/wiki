@@ -1,32 +1,12 @@
 {
   "main": [
-		{
-			"label": "Linux",
-      "translations": {
-        "fr": "Linux"
-      },
-      "autogenerate": { "directory": "linux" }
-		},
-		{
-			"label": "Security",
-      "translations": {
-        "fr": "Security"
-      },
-      "autogenerate": { "directory": "security" }
-		},
-		{
-			"label": "Privacy",
-      "translations": {
-        "fr": "Privacy"
-      },
-      "autogenerate": { "directory": "privacy" }
-		},
-		{
-			"label": "FOSS",
-      "translations": {
-        "fr": "FOSS"
-      },
-      "autogenerate": { "directory": "foss" }
-		}
+    { "label": "Getting Started", "autogenerate": { "directory": "getting-started" } },
+    { "label": "Linux", "autogenerate": { "directory": "linux" } },
+    { "label": "Security", "autogenerate": { "directory": "security" } },
+    { "label": "Privacy", "autogenerate": { "directory": "privacy" } },
+    { "label": "FOSS", "autogenerate": { "directory": "foss" } },
+    { "label": "Self-hosting", "autogenerate": { "directory": "self-hosting" } },
+    { "label": "Dev Tools", "autogenerate": { "directory": "dev-tools" } },
+    { "label": "Community", "autogenerate": { "directory": "community" } }
   ]
 }

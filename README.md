@@ -1,360 +1,69 @@
-# DocKit
+# The Penguins Club Wiki
 
 [![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
 
-A modern, feature-rich documentation theme built on top of **Astro Starlight** with custom components, enhanced UI, and multilingual support.
+Source for **[wiki.thepenguins.club](https://wiki.thepenguins.club)**: practical, community-written guides on Linux, security, privacy, FOSS, self-hosting and developer tools from The Penguins Club.
 
-## 🚀 Step-by-Step Getting Started Guide
+## Contributing
 
-### Step 1: Clone and Install
+Anyone can help: fix a typo, improve a guide or write a new one. The full guide is on the site:
 
-First, clone the repository and install dependencies:
+- **[Contributing to the Wiki](https://wiki.thepenguins.club/community/contributing/)**: three ways to contribute, from a one-click browser edit to working locally.
+- **[Style Guide](https://wiki.thepenguins.club/community/style-guide/)**: tone, formatting and conventions.
 
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/dockit-astro.git
-cd dockit-astro
+Not ready to write? [Report a problem or request a page](https://github.com/the-penguins-club/wiki/issues/new/choose).
 
-# Install dependencies
-yarn install
+## Running locally
 
-# Start development server
-yarn dev
-```
-
-Your site will be available at `http://localhost:4321`
-
-### Step 2: Configure Your Site
-
-Configure your site settings by editing the configuration files in `src/config/`:
-
-#### Basic Site Configuration
-
-Edit `src/config/config.json`:
-
-```json
-{
-  "site": {
-    "title": "Your Documentation Site",
-    "description": "Your site description",
-    "author": "Your Name",
-    "email": "your.email@example.com",
-    "base_url": "https://yourdomain.com"
-  }
-}
-```
-
-#### Theme Customization
-
-Edit `src/config/theme.json`:
-
-```json
-{
-  "theme": {
-    "primary_color": "#2563eb"
-  }
-}
-```
-
-### Step 3: Add Your First Documentation Page
-
-Create your first documentation page:
+Requires Node.js 22+ and pnpm.
 
 ```bash
-# Create a new markdown file
-touch src/content/docs/getting-started.md
+corepack enable
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # production build into dist/
+pnpm preview   # serve the built site
 ```
 
-Add content to your file:
+## Project layout
 
-```markdown
----
-title: Getting Started
-description: Welcome to your documentation site
----
-
-# Getting Started
-
-Your first documentation page content goes here...
+```text
+src/
+├── content/
+│   ├── docs/                 # ← wiki pages (Markdown / MDX)
+│   │   ├── index.mdx         #   home page
+│   │   ├── getting-started/
+│   │   ├── linux/
+│   │   ├── security/
+│   │   ├── privacy/
+│   │   ├── foss/
+│   │   ├── self-hosting/
+│   │   ├── dev-tools/
+│   │   └── community/
+│   ├── sections/             # call-to-action block shown on splash pages
+│   └── i18n/                 # UI string translations
+├── config/
+│   ├── config.json           # site title, logo, header button, footer text
+│   ├── sidebar.json          # sidebar sections (one per docs folder)
+│   ├── menu.en.json          # header menu and footer links
+│   ├── social.json           # social icons in the header
+│   └── theme.json            # colors and fonts
+├── components/               # theme components (DocKit / Starlight overrides)
+├── pages/admin.html          # Decap CMS entry point (/admin/)
+└── assets/                   # images
+public/admin/config.yml       # Decap CMS configuration
 ```
 
-### Step 4: Configure Sidebar Navigation with Icons
+The sidebar is generated from the folders in `src/content/docs/`. A new page appears automatically. A new **section** (folder) also needs an entry in `src/config/sidebar.json`, and probably in `src/config/menu.en.json`.
 
-Edit `src/config/sidebar.json` to add navigation with icons:
+## Deployment
 
-```json
-{
-  "main": [
-    {
-      "label": "[seti:vite] Getting Started",
-      "translations": {
-        "fr": "[seti:vite] Aan de slag"
-      },
-      "slug": "getting-started"
-    },
-    {
-      "label": "[document] API Reference",
-      "autogenerate": { "directory": "api" }
-    }
-  ]
-}
-```
+Pushing to `main` builds the site and deploys it to GitHub Pages via `.github/workflows/deploy.yml`. The custom domain is set by `public/CNAME`.
 
-**Supported Icon Formats:**
+## Web editor (Decap CMS)
 
-- `[seti:vite]` - Seti UI icons (vite, typescript, react, etc.)
-- `[setting]` - Settings/configuration
-- `[document]` - Documentation
-- `[pencil]` - Editing/writing
+`/admin/` hosts a [Decap CMS](https://decapcms.org/) editor configured in `public/admin/config.yml`. Edits are saved as pull requests (editorial workflow). The GitHub backend needs an external OAuth provider to log in. See the note at the top of that file. Until one is set up, use the **Edit page** links on each page.
 
-### Step 5: Use Custom Components in Your Documentation
+## Credits
 
-Create rich documentation using DocKit's custom components:
-
-```mdx
----
-title: Features Overview
----
-
-import Grid from "~/components/user-components/Grid.astro";
-import NewCard from "~/components/user-components/NewCard.astro";
-import Button from "~/components/user-components/Button.astro";
-import Accordion from "~/components/user-components/Accordion.astro";
-
-# Features Overview
-
-<Grid columns={3}>
-  <NewCard title="Fast Setup" icon="rocket">
-    Get started in minutes with our pre-configured setup
-  </NewCard>
-
-{" "}
-<NewCard title="Custom Components" icon="document">
-  Rich set of components for beautiful documentation
-</NewCard>
-
-  <NewCard title="Multilingual" icon="setting">
-    Built-in support for multiple languages
-  </NewCard>
-</Grid>
-
-<Accordion
-  question="How do I add more pages?"
-  answer="Simply create new .md or .mdx files in the src/content/docs/ directory"
-/>
-
-<Button
-  label="View Full Documentation"
-  link="/docs/components/using-components"
-  variant="primary"
-/>
-```
-
-### Step 6: Add Multilingual Support (Optional)
-
-To add Dutch (or other language) translations:
-
-1. **Create language-specific content:**
-
-```bash
-mkdir src/content/docs/de
-touch src/content/docs/de/getting-started.md
-```
-
-2. **Add translated content:**
-
-```markdown
----
-title: Aan de slag
-description: Welkom bij je documentatiesite
----
-
-# Aan de slag
-
-Je eerste documentatiepagina inhoud komt hier...
-```
-
-3. **Configure language settings in `src/config/locals.json`:**
-
-```json
-{
-  "defaultLocale": "en",
-  "locales": {
-    "en": {
-      "label": "English",
-      "lang": "en"
-    },
-    "fr": {
-      "label": "Français",
-      "lang": "fr"
-    }
-  }
-}
-```
-
-### Step 7: Customize Styling (Optional)
-
-Add custom styles to `src/styles/global.css`:
-
-```css
-/* Custom theme variables */
-:root {
-  --custom-primary: #your-color;
-  --custom-accent: #your-accent;
-}
-
-/* Custom component styles */
-.custom-hero {
-  background: linear-gradient(
-    45deg,
-    var(--custom-primary),
-    var(--custom-accent)
-  );
-}
-```
-
-### Step 8: Build and Deploy
-
-When ready to deploy:
-
-```bash
-# Build for production
-yarn build
-
-# Preview the build
-yarn preview
-
-# Deploy to your hosting platform
-# (Netlify, Vercel, GitHub Pages, etc.)
-```
-
----
-
-## 📚 Available Components Reference
-
-### Custom User Components
-
-| Component         | Description                   | Example Usage                |
-| ----------------- | ----------------------------- | ---------------------------- |
-| `Accordion.astro` | Collapsible Q&A sections      | FAQ pages, help sections     |
-| `Button.astro`    | Styled buttons with variants  | CTAs, navigation links       |
-| `Grid.astro`      | Responsive grid layouts       | Organizing cards and content |
-| `ListCard.astro`  | Cards with icons and counters | Feature listings, navigation |
-| `NewCard.astro`   | Modern gradient cards         | Showcasing features          |
-
-### Enhanced Starlight Overrides
-
-| Component               | Enhancement                                   |
-| ----------------------- | --------------------------------------------- |
-| `Sidebar.astro`         | Custom icon support with `[icon-name]` syntax |
-| `Header.astro`          | Improved mobile navigation and design         |
-| `Footer.astro`          | Configurable footer sections                  |
-| `Hero.astro`            | Enhanced hero styling and layout              |
-| `TableOfContents.astro` | Better navigation and UX                      |
-
-## 🎯 Icon Reference for Sidebar
-
-### Use Starlight Built-in Icons in Sidebar (use `[icon-name]`)
-
-- `[seti:vite]` - Vite
-- `[seti:typescript]` - TypeScript
-- `[seti:javascript]` - JavaScript
-- `[seti:react]` - React
-- `[seti:json]` - JSON files
-- `[seti:config]` - Configuration
-- `[seti:npm]` - NPM/packages
-
-### Starlight Built-in Icons
-
-- `[document]` - Documentation pages
-- `[setting]` - Settings/configuration
-- `[pencil]` - Editing/writing
-- `[rocket]` - Getting started/launch
-- `[github]` - GitHub integration
-
-## 🌐 Project Structure
-
-```
-.
-├── public/                     # Static assets
-├── src/
-│   ├── assets/                # Images and media
-│   ├── components/
-│   │   ├── override-components/    # Enhanced Starlight components
-│   │   └── user-components/        # Custom DocKit components
-│   ├── config/                # Configuration files
-│   │   ├── config.json        # Site settings
-│   │   ├── theme.json         # Theme customization
-│   │   ├── sidebar.json       # Navigation with icons
-│   │   ├── menu.en.json       # English menu
-│   │   ├── menu.de.json       # Dutch menu
-│   │   └── locals.json        # Language settings
-│   ├── content/
-│   │   ├── docs/              # English documentation
-│   │   │   └── de/            # Dutch translations
-│   │   └── sections/          # Page sections
-│   └── styles/                # Custom CSS
-├── astro.config.mjs           # Astro configuration
-└── package.json
-```
-
----
-
-## � Advanced Usage
-
-### Creating Custom Themes
-
-1. **Modify theme configuration:**
-
-```json
-// src/config/theme.json
-{
-  "theme": {
-    "primary_color": "#your-brand-color"
-  }
-}
-```
-
-2. **Add custom CSS:**
-
-```css
-/* src/styles/global.css */
-:root {
-  --sl-color-accent: #your-accent-color;
-}
-```
-
-### Working with Images
-
-1. **Add images to `src/assets/`:**
-
-```
-src/assets/
-├── logo.svg
-├── hero-image.png
-└── screenshots/
-    └── feature.jpg
-```
-
-2. **Reference in markdown:**
-
-```markdown
-![Alt text](../../../../assets/overview.png)
-```
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `yarn install`         | Installs dependencies                            |
-| `yarn dev`             | Starts local dev server at `localhost:4321`      |
-| `yarn build`           | Build your production site to `./dist/`          |
-| `yarn preview`         | Preview your build locally, before deploying     |
-| `yarn astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `yarn astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Built with [Astro Starlight](https://starlight.astro.build) and the [DocKit](https://themefisher.com) theme by Themefisher (MIT, see `LICENSE`).
